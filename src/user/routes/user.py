@@ -1,4 +1,5 @@
 from typing import Annotated
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -32,7 +33,7 @@ async def create_user(
 @router.get("/{user_id}", summary="Retrieve a user")
 async def retrieve_user(
     db: Annotated[AsyncSession, Depends(get_async_db_session)],
-    user_id: int,
+    user_id: UUID,
 ) -> schemas.RetrieveUserResponse:
     stmt = select(
         models.User.id,
@@ -99,7 +100,7 @@ async def list_users(
 @router.put("/{user_id}", summary="Update a user")
 async def update_user(
     db: Annotated[AsyncSession, Depends(get_async_db_session)],
-    user_id: int,
+    user_id: UUID,
     request_data: schemas.UpdateUserRequest,
 ) -> schemas.UpdateUserResponse:
     stmt = select(models.User).where(

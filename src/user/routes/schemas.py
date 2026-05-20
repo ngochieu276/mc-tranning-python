@@ -1,4 +1,5 @@
 from datetime import datetime
+from uuid import UUID
 
 from pydantic import BaseModel
 
@@ -8,21 +9,21 @@ class CreateUserRequest(BaseModel):
 
 
 class CreateUserResponse(BaseModel):
-    id: int
+    id: UUID
     name: str
     email: str
     created_at: datetime
     updated_at: datetime
 
 class RetrieveUserResponse(BaseModel):
-    id: int
+    id: UUID
     email: str
     name: str
     created_at: datetime
     updated_at: datetime
 
 class ListUsersResponseItem(BaseModel):
-    id: int
+    id: UUID
     name: str
     email: str
     created_at: datetime
@@ -39,7 +40,7 @@ class UpdateUserRequest(BaseModel):
 
 
 class UpdateUserResponse(BaseModel):
-    id: int
+    id: UUID
     email: str
     name: str
     created_at: datetime
