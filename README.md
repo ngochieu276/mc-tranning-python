@@ -1,27 +1,43 @@
-FastAPI project with async SQLAlchemy, Alembic and Docker
+# FastAPI project with async SQLAlchemy, Alembic and Docker
 
-Start the server without Docker
-Create a virtual environment and activate it:
+## Start the server without Docker
 
-$ virtualenv venv --python python3.11
-$ source venv/bin/activate
-Install the dependencies:
+1. Create a virtual environment and activate it:
 
-$ pip install -r requirements.txt
-Start the PostgreSQL database:
+    ```console
+    $ virtualenv venv --python python3.14
+    $ source venv/bin/activate
+    ```
+2. Install the dependencies:
 
-$ docker compose up -d postgres
-Run the migrations:
+    ```console
+    $ pip install -r requirements.txt
+    ```
+3. Start the PostgreSQL database:
 
-$ alembic upgrade head
-Start the FastAPI server:
+    ```console
+    $ docker compose up -d postgres
+    ```
+4. Run the migrations:
 
-$ uvicorn src.main:app --reload
+    ```console
+    $ alembic upgrade head
+    ```
+5. Start the FastAPI server:
 
-Run the test suite:
-$ python src/test.py
+    ```console
+    $ uvicorn src.main:app --reload
+    ```
+6. Run the test case:
 
-Start the server with Docker
-Simply just run $ docker compose up -d to start the project with Docker. You can follow the logs using $ docker compose logs -f backend command. You can stop the project with $ docker compose down.
+    ```console
+    $ python src/test.py 
+    ```
 
-Access the swagger docs at http://localhost:8000/docs.
+    You can access the swagger docs at [http://localhost:8000/docs](http://localhost:8000/docs).
+
+## Start the server with Docker
+
+Simply just run `$ docker compose up -d` to start the project with Docker. You can follow the logs
+using `$ docker compose logs -f backend` command. You can stop the project with `$ docker compose
+down`.
