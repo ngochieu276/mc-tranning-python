@@ -1,35 +1,32 @@
-import os
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from dotenv import load_dotenv
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
-load_dotenv()  # Load environment variables from .env file if it exists
+    pg_host: str = Field(validation_alias="PG_HOST")
+    pg_port: int = Field(validation_alias="PG_PORT")
+    pg_user: str = Field(validation_alias="PG_USER")
+    pg_password: str = Field(validation_alias="PG_PASSWORD")
+    pg_db: str = Field(validation_alias="PG_DB")
 
+    sqlalchemy_echo: bool = Field(default=False, validation_alias="SQLALCHEMY_ECHO")
 
-class _NoArg:
-    """A sentinel value to indicate that a parameter was not given"""
-
-
-NO_ARG = _NoArg()
-
-
-def get_env_var(key: str, default: str | _NoArg = NO_ARG) -> str:
-    """Get an environment variable, raise an error if it is missing and no default is given."""
-    try:
-        return os.environ[key]
-    except KeyError:
-        if isinstance(default, _NoArg):
-            raise ValueError(f"Environment variable {key} is missing")
-
-        return default
+    @property
+    def sqlalchemy_database_url(self) -> str:
+        return (
+            f"postgresql+asyncpg://{self.pg_user}:{self.pg_password}"
+            f"@{self.pg_host}:{self.pg_port}/{self.pg_db}"
+        )
 
 
-PG_HOST = get_env_var("PG_HOST")
-PG_PORT = get_env_var("PG_PORT")
-PG_USER = get_env_var("PG_USER")
-PG_PASSWORD = get_env_var("PG_PASSWORD")
-PG_DB = get_env_var("PG_DB")
+settings = Settings()
 
-SQLALCHEMY_DATABASE_URL = (
-    f"postgresql+asyncpg://{PG_USER}:{PG_PASSWORD}@{PG_HOST}:{PG_PORT}/{PG_DB}"
-)
-SQLALCHEMY_ECHO = get_env_var("SQLALCHEMY_ECHO", "") == "true"
+PG_HOST = settings.pg_host
+PG_PORT = settings.pg_port
+PG_USER = settings.pg_user
+PG_PASSWORD = settings.pg_password
+PG_DB = settings.pg_db
+
+SQLALCHEMY_DATABASE_URL = settings.sqlalchemy_database_url
+SQLALCHEMY_ECHO = settings.sqlalchemy_echo
