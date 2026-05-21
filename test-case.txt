@@ -1,0 +1,18 @@
+Create	
+Success	Verify: the entity is correctly added and returns a unique ID.
+Validation Failure:	Ensure it returns an error for missing required fields (e.g., empty name).
+Duplicate Data:	Verify the system handles and rejects duplicate unique keys.
+
+Read	
+Retrieve All:	Verify it returns a list of all existing items.
+Retrieve by ID:	Verify it returns the correct item matching the specific ID.
+Not Found:	Ensure it returns a 404 or null if the ID does not exist.
+
+Update	
+Full Update:	Verify all fields are updated correctly for a specific ID.
+Partial Update:	Ensure only specified fields change while others remain untouched.
+Invalid ID:	Verify an error is returned if attempting to update a non-existent item.
+
+Delete	
+Successful: Delete	Verify the item is removed and no longer retrievable.
+Invalid ID:	Ensure it handles attempts to delete non-existent items gracefully.

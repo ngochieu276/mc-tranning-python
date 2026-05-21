@@ -18,6 +18,9 @@ Start the FastAPI server:
 
 $ uvicorn src.main:app --reload
 
+Run the test suite:
+$ python src/test.py
+
 Start the server with Docker
 Simply just run $ docker compose up -d to start the project with Docker. You can follow the logs using $ docker compose logs -f backend command. You can stop the project with $ docker compose down.
 
