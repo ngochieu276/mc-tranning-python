@@ -1,0 +1,31 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: aws_cicd
+  pull_request:
+    branches: aws_cicd
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+      - name: Login to docker hub
+        run: sudo docker login -u ${{ secrets.DOCKER_USERNAME }} -p ${{ secrets.DOCKER_PASSWORD }}
+      - name: Build Docker Image
+        run: sudo docker build -t ngochieu276/traning-missing-corner-fastapi  .
+      - name: Publish Image to docker hub
+        run: sudo docker push ngochieu276/traning-missing-corner-fastapi:latest
+
+  deploy:
+    needs: build
+    runs-on: self-hosted
+    steps:
+      - name: Pull image from docker hub
+        run: sudo docker pull ngochieu276/traning-missing-corner-fastapi:latest
+      - name: Delete old container
+        run: sudo docker rm -f fastapi-app-container
+      - name: Run Docker Container
+        run: sudo docker run -d -p 8000:8000 --name fastapi-app-container ngochieu276/traning-missing-corner-fastapi
